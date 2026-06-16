@@ -1,18 +1,29 @@
-import React from 'react'
+import {Link} from "react-router-dom"
+function Header({setsearchquery}) {
 
-function Header() {
+  let togglemode=()=>{
+  document.body.classList.toggle("change")
+  }
+
   return (
-    <header style={{display:'flex',justifyContent:"left",justifyContent:"space-evenly"}}>
-    
-   <img height={30} width={100} justifyContent="left" src="https://zerodha.com/static/images/logo.svg" alt="Logo" />
-   <nav style={{display:"flex", gap:"20px",alignItems:"center"}}>
-   <a href="">SignUp</a>
-   <a href="">About</a>
-   <a href="">Pricing</a>
-   <a href="">Products</a>
-   <a href="">Support</a>
-   </nav>
-   </header>
+    <>
+     <header style={{display:"flex",justifyContent:"space-evenly"}}   >
+    <img  height={30} width={100}      src="https://zerodha.com/static/images/logo.svg" alt="logo" />
+
+    <input  onChange={(e)=>{setsearchquery(e.target.value)}}  type="text" placeholder="search products..." />
+
+    <nav style={{display:"flex",gap:"20px",alignItems:"center"}}>
+  <Link to={'/auth/register'}  > <a href="">Signup</a></Link>
+  <Link to={'/about'}  ><a href="">About</a></Link>
+  <Link to={'/products'}    ><a href="">Products</a></Link>
+  <Link to={'/auth/login'}     ><a href="">signin</a></Link>
+
+
+    <button onClick={togglemode} >dark/light</button>
+    </nav>
+
+    </header>
+    </>
   )
 }
 
